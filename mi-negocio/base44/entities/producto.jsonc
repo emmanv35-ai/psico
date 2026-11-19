@@ -1,0 +1,71 @@
+{
+  "name": "Producto",
+  "type": "object",
+  "properties": {
+    "nombre": {
+      "type": "string"
+    },
+    "marca": {
+      "type": "string"
+    },
+    "modelo": {
+      "type": "string"
+    },
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "Perfumes",
+        "Ropa",
+        "Gorras",
+        "Maquillaje",
+        "Accesorios",
+        "Otros"
+      ],
+      "default": "Otros"
+    },
+    "sku": {
+      "type": "string"
+    },
+    "codigo_barras": {
+      "type": "string"
+    },
+    "costo_usd": {
+      "type": "number",
+      "default": 0
+    },
+    "precio_usd": {
+      "type": "number",
+      "default": 0
+    },
+    "stock": {
+      "type": "number",
+      "default": 0
+    },
+    "punto_reorden": {
+      "type": "number",
+      "default": 2
+    },
+    "foto_url": {
+      "type": "string"
+    },
+    "publicado_en_catalogo": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "nombre"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

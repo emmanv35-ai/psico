@@ -1,0 +1,60 @@
+{
+  "name": "CatalogoConfig",
+  "type": "object",
+  "properties": {
+    "nombre_tienda": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "logo_url": {
+      "type": "string"
+    },
+    "portada_url": {
+      "type": "string"
+    },
+    "whatsapp": {
+      "type": "string"
+    },
+    "sms": {
+      "type": "string"
+    },
+    "diseno": {
+      "type": "string",
+      "enum": [
+        "Clásico",
+        "Glamour",
+        "Élite",
+        "Fresh",
+        "Dorado"
+      ],
+      "default": "Clásico"
+    },
+    "mostrar_precios": {
+      "type": "boolean",
+      "default": true
+    },
+    "mostrar_stock": {
+      "type": "boolean",
+      "default": false
+    },
+    "publicado": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [],
+  "rls": {
+    "create": true,
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

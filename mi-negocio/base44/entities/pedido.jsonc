@@ -1,0 +1,34 @@
+{
+  "name": "Pedido",
+  "type": "object",
+  "properties": {
+    "producto_id": {
+      "type": "string"
+    },
+    "nombre": {
+      "type": "string"
+    },
+    "nota": {
+      "type": "string"
+    },
+    "pedido": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "nombre"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

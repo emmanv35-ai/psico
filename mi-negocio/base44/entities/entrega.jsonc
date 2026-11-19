@@ -1,0 +1,51 @@
+{
+  "name": "Entrega",
+  "type": "object",
+  "properties": {
+    "contacto_id": {
+      "type": "string"
+    },
+    "contacto_nombre": {
+      "type": "string"
+    },
+    "fecha_programada": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "direccion": {
+      "type": "string"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "Pendiente",
+        "Entregado",
+        "No recibido",
+        "Cancelado"
+      ],
+      "default": "Pendiente"
+    },
+    "notas": {
+      "type": "string"
+    },
+    "lat": {
+      "type": "number"
+    },
+    "lng": {
+      "type": "number"
+    }
+  },
+  "required": [],
+  "rls": {
+    "create": true,
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

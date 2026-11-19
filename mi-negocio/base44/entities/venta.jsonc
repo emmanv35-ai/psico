@@ -1,0 +1,68 @@
+{
+  "name": "Venta",
+  "type": "object",
+  "properties": {
+    "contacto_id": {
+      "type": "string"
+    },
+    "contacto_nombre": {
+      "type": "string"
+    },
+    "tipo_entrega": {
+      "type": "string",
+      "enum": [
+        "Envío",
+        "Lugar público",
+        "Cliente recoge",
+        "Domicilio"
+      ],
+      "default": "Lugar público"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "producto_id": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "cantidad": {
+            "type": "number"
+          },
+          "precio_venta": {
+            "type": "number"
+          },
+          "costo_usd": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "total": {
+      "type": "number",
+      "default": 0
+    },
+    "fecha": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "total"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

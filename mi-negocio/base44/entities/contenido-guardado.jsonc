@@ -1,0 +1,53 @@
+{
+  "name": "ContenidoGuardado",
+  "type": "object",
+  "properties": {
+    "plataforma": {
+      "type": "string",
+      "enum": [
+        "Instagram",
+        "TikTok"
+      ]
+    },
+    "url": {
+      "type": "string"
+    },
+    "thumbnail_url": {
+      "type": "string"
+    },
+    "caption": {
+      "type": "string"
+    },
+    "autor": {
+      "type": "string"
+    },
+    "vistas": {
+      "type": "number"
+    },
+    "comentarios": {
+      "type": "number"
+    },
+    "likes": {
+      "type": "number"
+    },
+    "guardado_el": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "url"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

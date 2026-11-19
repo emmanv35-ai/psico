@@ -1,0 +1,52 @@
+{
+  "name": "Movimiento",
+  "type": "object",
+  "properties": {
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "Venta",
+        "Gasto"
+      ],
+      "default": "Venta"
+    },
+    "monto_usd": {
+      "type": "number"
+    },
+    "categoria": {
+      "type": "string"
+    },
+    "contacto_id": {
+      "type": "string"
+    },
+    "contacto_nombre": {
+      "type": "string"
+    },
+    "venta_id": {
+      "type": "string"
+    },
+    "nota": {
+      "type": "string"
+    },
+    "fecha": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "tipo",
+    "monto_usd"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

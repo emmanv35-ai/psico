@@ -1,0 +1,49 @@
+{
+  "name": "ConfigNegocio",
+  "type": "object",
+  "properties": {
+    "nombre_negocio": {
+      "type": "string",
+      "default": "Mi Negocio"
+    },
+    "ciudad": {
+      "type": "string"
+    },
+    "whatsapp": {
+      "type": "string"
+    },
+    "meta_mensual_usd": {
+      "type": "number",
+      "default": 3000
+    },
+    "apify_api_key": {
+      "type": "string",
+      "description": "Token de Apify del vendedor; solo lo lee su dueño y la función apify-buscar"
+    },
+    "mensajes_whatsapp": {
+      "type": "object",
+      "description": "Mensaje por etapa, usa {name}"
+    },
+    "modulo_mapa": {
+      "type": "boolean",
+      "default": true
+    },
+    "modulo_catalogo": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [],
+  "rls": {
+    "create": true,
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "name": "Contacto",
+  "type": "object",
+  "properties": {
+    "nombre": {
+      "type": "string",
+      "description": "Nombre del contacto"
+    },
+    "telefono": {
+      "type": "string"
+    },
+    "fuente": {
+      "type": "string",
+      "enum": [
+        "Facebook Marketplace",
+        "Facebook Ads",
+        "Instagram",
+        "WhatsApp",
+        "Orgánico",
+        "Referido",
+        "Otro"
+      ],
+      "default": "Facebook Marketplace"
+    },
+    "link_chat": {
+      "type": "string",
+      "description": "Link de Messenger/Marketplace"
+    },
+    "tipo_cliente": {
+      "type": "string",
+      "enum": [
+        "Presencial",
+        "Envío"
+      ],
+      "default": "Presencial"
+    },
+    "etapa": {
+      "type": "string",
+      "enum": [
+        "Nuevo",
+        "Contactado",
+        "Interesado",
+        "Cita agendada",
+        "En proceso",
+        "Sin respuesta",
+        "Cerrado",
+        "Perdido"
+      ],
+      "default": "Nuevo"
+    },
+    "notas": {
+      "type": "string"
+    },
+    "ciudad": {
+      "type": "string"
+    },
+    "direccion": {
+      "type": "string"
+    },
+    "lat": {
+      "type": "number"
+    },
+    "lng": {
+      "type": "number"
+    },
+    "oculto": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "nombre"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}
